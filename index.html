@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOBILE PILOT ULTIMATE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e1b;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{
+ text-align:center;padding:25px 10px;
+ background:#111d33;border-radius:18px;
+ border:1px solid #263d60;
+}
+h1{color:#42c7ff;letter-spacing:2px}
+p{color:#aabbd1}
+.card{
+ background:#142139;padding:20px;
+ border-radius:15px;margin-top:16px;
+ border:1px solid #263d60;
+}
+button{
+ width:100%;padding:14px;margin-top:12px;
+ border:0;border-radius:10px;
+ background:#168bd0;color:white;
+ font-size:16px;font-weight:bold;
+}
+.secondary{background:#263b5c}
+.status{color:#43e5a0}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #385276;background:#091326;
+ color:white;margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MOBILE PILOT</h1>
+<p>ULTIMATE REMOTE DEVICE MANAGEMENT</p>
+<div class="status">● SECURE DASHBOARD</div>
+</header>
+
+<div class="card">
+<h2>Device Connection</h2>
+<p>Share a connection request with another device.</p>
+<button onclick="createLink()">Create Connection Link</button>
+<input id="link" readonly placeholder="Connection link will appear here">
+<button class="secondary" onclick="copyLink()">Copy Link</button>
+</div>
+
+<div class="card">
+<h2>Connected Device</h2>
+<p id="deviceStatus">No device connected</p>
+</div>
+
+<div class="card">
+<h2>Device Information</h2>
+<p>Battery: Available after connection</p>
+<p>Android Version: Available after connection</p>
+<p>Network: Available after connection</p>
+<p>Installed Apps: Permission required</p>
+</div>
+
+<div class="card">
+<h2>Remote Assistance</h2>
+<p>Live screen and touch control require the companion Android app and explicit user approval.</p>
+<button class="secondary" onclick="alert('Android companion app connection will be added in a later step.')">
+Remote Assistance
+</button>
+</div>
+
+<script>
+function createLink(){
+ const id=crypto.randomUUID();
+ const url=location.origin+location.pathname+
+ '?request='+encodeURIComponent(id);
+ document.getElementById('link').value=url;
+}
+function copyLink(){
+ const value=document.getElementById('link').value;
+ if(!value){alert('First create a connection link');return;}
+ navigator.clipboard.writeText(value)
+ .then(()=>alert('Link copied'))
+ .catch(()=>alert('Please copy the link manually'));
+}
+</script>
+
+</body>
+</html>
